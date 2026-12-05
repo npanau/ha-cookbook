@@ -5,6 +5,7 @@ import { ConnectionWatcher, REFRESH_AFTER_MS } from "../connection";
 import { formatError, isConnectionError } from "../errors";
 import { formatDate, formatDuration, formatServings, groupBySection, totalTime } from "../format";
 import { type Localize, getLanguage, getLocalize } from "../i18n";
+import { KeepAwake } from "../keep-awake";
 import { printRecipe } from "../print";
 import { scaleLine } from "../quantity";
 import { editUrl, listUrl, navigate } from "../router";
@@ -61,7 +62,7 @@ export class CookbookRecipeView extends LitElement {
   awake = false;
   confirmDelete = false;
 
-  private wakeLock: WakeLockSentinel | null = null;
+  private keepAwake = new KeepAwake();
 
   /** Silent reload after a reconnection, and before the signed image URLs expire. */
   private connection = new ConnectionWatcher(this, {
@@ -70,8 +71,7 @@ export class CookbookRecipeView extends LitElement {
   });
 
   private onVisibilityChange = () => {
-    // The browser releases the wake lock when the page is hidden: take it back.
-    if (this.awake && document.visibilityState === "visible") void this.requestWakeLock();
+    if (this.awake) void this.keepAwake.resume().then((awake) => (this.awake = awake));
   };
 
   connectedCallback() {
@@ -82,7 +82,7 @@ export class CookbookRecipeView extends LitElement {
   disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener("visibilitychange", this.onVisibilityChange);
-    void this.releaseWakeLock();
+    void this.keepAwake.disable();
   }
 
   protected willUpdate(changed: Map<string, unknown>) {
@@ -158,29 +158,10 @@ export class CookbookRecipeView extends LitElement {
     writeStorage(LARGE_TEXT_KEY, this.largeText ? "1" : null);
   }
 
-  /** Wake Lock needs a secure context (HTTPS or localhost). */
-  static get wakeLockSupported(): boolean {
-    return window.isSecureContext && "wakeLock" in navigator;
-  }
-
-  private async requestWakeLock() {
-    try {
-      this.wakeLock = await navigator.wakeLock.request("screen");
-    } catch {
-      this.awake = false;
-    }
-  }
-
-  private async releaseWakeLock() {
-    const lock = this.wakeLock;
-    this.wakeLock = null;
-    await lock?.release().catch(() => undefined);
-  }
-
   private async toggleAwake() {
     this.awake = !this.awake;
-    if (this.awake) await this.requestWakeLock();
-    else await this.releaseWakeLock();
+    if (this.awake) this.awake = await this.keepAwake.enable();
+    else await this.keepAwake.disable();
   }
 
   private async deleteRecipe() {
@@ -220,11 +201,9 @@ export class CookbookRecipeView extends LitElement {
         <button class="btn compact" title=${t("larger_text")} aria-pressed=${String(this.largeText)} @click=${this.toggleLargeText}>
           <ha-icon icon="mdi:format-size"></ha-icon><span class="label">${t("larger_text")}</span>
         </button>
-        ${CookbookRecipeView.wakeLockSupported
-          ? html`<button class="btn compact awake" title=${t("keep_awake")} aria-pressed=${String(this.awake)} @click=${this.toggleAwake}>
-              <ha-icon icon="mdi:cellphone-screenshot"></ha-icon><span class="label">${t("keep_awake")}</span>
-            </button>`
-          : nothing}
+        <button class="btn compact awake" title=${t("keep_awake")} aria-pressed=${String(this.awake)} @click=${this.toggleAwake}>
+          <ha-icon icon="mdi:cellphone-screenshot"></ha-icon><span class="label">${t("keep_awake")}</span>
+        </button>
         ${this.checked.size
           ? html`<button class="btn compact reset" title=${t("reset_checks")} @click=${this.resetChecks}>
               <ha-icon icon="mdi:checkbox-blank-off-outline"></ha-icon><span class="label">${t("reset_checks")}</span>

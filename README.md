@@ -56,10 +56,10 @@ logged-in Home Assistant users.
 
 ## Keeping the screen on while cooking
 
-On a recipe, *Keep screen on* stops the phone or tablet from going to sleep. Browsers only allow this
-over **HTTPS**: the button is hidden when Home Assistant is opened with an `http://` address. This
-includes the Home Assistant app, which switches to the *internal URL* on your home Wi-Fi: if that URL
-is `http://…`, the button does not show up there.
+On a recipe, *Keep screen on* stops the phone or tablet from going to sleep. Over **HTTPS**, it uses the
+browser's Screen Wake Lock. With an `http://` address (often the *internal URL* the Home Assistant app
+switches to on your home Wi-Fi), browsers do not offer it: the panel then plays a tiny invisible, muted
+video, which keeps the screen on the same way (it does not interrupt music or podcasts).
 
 ## Development
 

@@ -3884,42 +3884,94 @@ var zr = class extends w {
 	}
 };
 customElements.get("cookbook-recipe-list") || customElements.define("cookbook-recipe-list", zr);
+// src/assets/keep-awake.mp4?inline
+var Br = "data:video/mp4;base64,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", Vr = "data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQRChYECGFOAZwEAAAAAAAoTEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHGTbuMU6uEElTDZ1OsggGUTbuMU6uEHFO7a1Osggn97AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmoCrXsYMPQkBNgIRMYXZmV0GETGF2ZkSJiECngAAAAAAAFlSua0DIrgEAAAAAAABO14EBc8WIAAAAAAAAAAGcgQAitZyDdW5kiIEAhoVWX1ZQOIOBASPjg4QdzWUA4JCwgRC6gRCagQJVsIRVuYEBVe6BAOwBAAAAAAAAAgAArgEAAAAAAABo14ECc8WIAAAAAAAAAAKcgQAitZyDdW5kiIEAhoZBX09QVVNWqoNjLqBWu4QExLQAg4ECI+ODhAExLQDhkZ+BAbWIQOdwAAAAAABiZIEQVe6BAGOik09wdXNIZWFkAQE4AYC7AAAAAAASVMNnQKFzc81jwItjxYgAAAAAAAAAAWfImEWjh0VOQ09ERVJEh4tMYXZjIGxpYnZweGfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDMuMDAwMDAwMDAwAHNzzmPAi2PFiAAAAAAAAAACZ8iZRaOHRU5DT0RFUkSHjExhdmMgbGlib3B1c2fIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDMuMDA4MDAwMDAwAB9DtnVHvOeBAKOLggAAgAgL5jsjq2Cjo4EAAIAQAgCdASoQABAAAEcIhYWIhYSIAgIADA1gAP7/q1CAo4qCABWACAissw7Go4qCACmACAissw7Go4qCAD2ACAissw7Go4qCAFGACAissw7Go4qCAGWACAissw7Go4qCAHmACAissw7Go4qCAI2ACAissw7Go4qCAKGACAissw7Go4qCALWACAissw7Go4qCAMmACAissw7Go4qCAN2ACAissw7Go4qCAPGACAissw7Go4qCAQWACAissw7Go4qCARmACAissw7Go4qCAS2ACAissw7Go4qCAUGACAissw7Go4qCAVWACAissw7Go4qCAWmACAissw7Go4qCAX2ACAissw7Go4qCAZGACAissw7Go4qCAaWACAissw7Go4qCAbmACAissw7Go4qCAc2ACAissw7Go4qCAeGACAissw7Go4qCAfWACAissw7Go5WBAfQAsQEADxH8ABgAGFgv9AAIAACjioICCYAICKyzDsajioICHYAICKyzDsajioICMYAICKyzDsajioICRYAICKyzDsajioICWYAICKyzDsajioICbYAICKyzDsajioICgYAICKyzDsajioIClYAICKyzDsajioICqYAICKyzDsajioICvYAICKyzDsajioIC0YAICKyzDsajioIC5YAICKyzDsajioIC+YAICKyzDsajioIDDYAICKyzDsajioIDIYAICKyzDsajioIDNYAICKyzDsajioIDSYAICKyzDsajioIDXYAICKyzDsajioIDcYAICKyzDsajioIDhYAICKyzDsajioIDmYAICKyzDsajioIDrYAICKyzDsajioIDwYAICKyzDsajioID1YAICKyzDsajioID6YAICKyzDsajlYED6ACxAQAPEfwAGAAYWC/0AAgAAKOKggP9gAgIrLMOxqOKggQRgAgIrLMOxqOKggQlgAgIrLMOxqOKggQ5gAgIrLMOxqOKggRNgAgIrLMOxqOKggRhgAgIrLMOxqOKggR1gAgIrLMOxqOKggSJgAgIrLMOxqOKggSdgAgIrLMOxqOKggSxgAgIrLMOxqOKggTFgAgIrLMOxqOKggTZgAgIrLMOxqOKggTtgAgIrLMOxqOKggUBgAgIrLMOxqOKggUVgAgIrLMOxqOKggUpgAgIrLMOxqOKggU9gAgIrLMOxqOKggVRgAgIrLMOxqOKggVlgAgIrLMOxqOKggV5gAgIrLMOxqOKggWNgAgIrLMOxqOKggWhgAgIrLMOxqOKggW1gAgIrLMOxqOKggXJgAgIrLMOxqOKggXdgAgIrLMOxqOVgQXcALEBAA8R/AAYABhYL/QACAAAo4qCBfGACAissw7Go4qCBgWACAissw7Go4qCBhmACAissw7Go4qCBi2ACAissw7Go4qCBkGACAissw7Go4qCBlWACAissw7Go4qCBmmACAissw7Go4qCBn2ACAissw7Go4qCBpGACAissw7Go4qCBqWACAissw7Go4qCBrmACAissw7Go4qCBs2ACAissw7Go4qCBuGACAissw7Go4qCBvWACAissw7Go4qCBwmACAissw7Go4qCBx2ACAissw7Go4qCBzGACAissw7Go4qCB0WACAissw7Go4qCB1mACAissw7Go4qCB22ACAissw7Go4qCB4GACAissw7Go4qCB5WACAissw7Go4qCB6mACAissw7Go4qCB72ACAissw7Go4qCB9GACAissw7Go5WBB9AAsQEADxH8ABgAGFgv9AAIAACjioIH5YAICKyzDsajioIH+YAICKyzDsajioIIDYAICKyzDsajioIIIYAICKyzDsajioIINYAICKyzDsajioIISYAICKyzDsajioIIXYAICKyzDsajioIIcYAICKyzDsajioIIhYAICKyzDsajioIImYAICKyzDsajioIIrYAICKyzDsajioIIwYAICKyzDsajioII1YAICKyzDsajioII6YAICKyzDsajioII/YAICKyzDsajioIJEYAICKyzDsajioIJJYAICKyzDsajioIJOYAICKyzDsajioIJTYAICKyzDsajioIJYYAICKyzDsajioIJdYAICKyzDsajioIJiYAICKyzDsajioIJnYAICKyzDsajioIJsYAICKyzDsajioIJxYAICKyzDsajlYEJxACxAQAPEfwAGAAYWC/0AAgAAKOKggnZgAgIrLMOxqOKggntgAgIrLMOxqOKggoBgAgIrLMOxqOKggoVgAgIrLMOxqOKggopgAgIrLMOxqOKggo9gAgIrLMOxqOKggpRgAgIrLMOxqOKggplgAgIrLMOxqOKggp5gAgIrLMOxqOKggqNgAgIrLMOxqOKggqhgAgIrLMOxqOKggq1gAgIrLMOxqOKggrJgAgIrLMOxqOKggrdgAgIrLMOxqOKggrxgAgIrLMOxqOKggsFgAgIrLMOxqOKggsZgAgIrLMOxqOKggstgAgIrLMOxqOKggtBgAgIrLMOxqOKggtVgAgIrLMOxqOKggtpgAgIrLMOxqOKggt9gAgIrLMOxqOKgguRgAgIrLMOxqOKggulgAgIrLMOxqCWoYqCC7kACAissw7Gm4EHdaKEAM3+YBxTu2uRu4+zgQC3iveBAfGCAjvwgRA=";
+// src/keep-awake.ts
+function Hr() {
+	return window.isSecureContext && "wakeLock" in navigator;
+}
+var Ur = class {
+	constructor() {
+		this.wanted = !1, this.lock = null, this.video = null;
+	}
+	async enable() {
+		return this.wanted = !0, this.acquire();
+	}
+	async disable() {
+		this.wanted = !1, await this.release();
+	}
+	async resume() {
+		return !this.wanted || document.visibilityState !== "visible" ? this.wanted : this.acquire();
+	}
+	async acquire() {
+		if (this.lock && !this.lock.released) return !0;
+		if (Hr()) try {
+			let e = await navigator.wakeLock.request("screen");
+			return !this.wanted || this.lock && !this.lock.released ? (await e.release().catch(() => void 0), this.wanted) : (this.lock = e, !0);
+		} catch {}
+		return this.playVideo();
+	}
+	async playVideo() {
+		let e = this.video ??= Wr();
+		try {
+			await e.play();
+		} catch (e) {
+			return console.error("[cookbook] cannot keep the screen on", e), await this.disable(), !1;
+		}
+		return this.wanted;
+	}
+	async release() {
+		let e = this.lock;
+		this.lock = null, this.video &&= (this.video.pause(), this.video.remove(), null), await e?.release().catch(() => void 0);
+	}
+};
+function Wr() {
+	let e = document.createElement("video");
+	e.muted = !0, e.setAttribute("muted", ""), e.setAttribute("playsinline", ""), e.setAttribute("disableremoteplayback", ""), e.setAttribute("aria-hidden", "true"), e.tabIndex = -1, e.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;z-index:-1";
+	for (let [t, n] of [[Br, "video/mp4; codecs=\"avc1.42E01E, mp4a.40.2\""], [Vr, "video/webm; codecs=\"vp8, opus\""]]) {
+		let r = document.createElement("source");
+		r.src = t, r.type = n, e.append(r);
+	}
+	return e.addEventListener("timeupdate", () => {
+		e.currentTime > 1.5 && (e.currentTime = Math.random());
+	}), document.body.append(e), e;
+}
 // src/quantity.ts
-var Br = {
+var Gr = {
 	"½": .5,
 	"¼": .25,
 	"¾": .75,
 	"⅓": 1 / 3,
 	"⅔": 2 / 3,
 	"⅛": 1 / 8
-}, Vr = Object.keys(Br).join(""), Hr = `(?:\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:[.,]\\d+)?(?:\\s?[${Vr}])?|[${Vr}])`, Ur = RegExp(`^(\\s*)(${Hr})(?:(\\s*(?:à|-|–|ou)\\s*)(${Hr}))?`, "i"), Wr = /^\s?(?:kg|g|gr|mg|ml|cl|dl|l|litres?|grammes?|kilos?|kilogrammes?|millilitres?|centilitres?)(?![\p{L}])/iu;
-function Gr(e) {
+}, Kr = Object.keys(Gr).join(""), qr = `(?:\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:[.,]\\d+)?(?:\\s?[${Kr}])?|[${Kr}])`, Jr = RegExp(`^(\\s*)(${qr})(?:(\\s*(?:à|-|–|ou)\\s*)(${qr}))?`, "i"), Yr = /^\s?(?:kg|g|gr|mg|ml|cl|dl|l|litres?|grammes?|kilos?|kilogrammes?|millilitres?|centilitres?)(?![\p{L}])/iu;
+function Xr(e) {
 	let t = e.trim(), n = /^(\d+)\s+(\d+)\/(\d+)$/.exec(t);
 	if (n) return Number(n[1]) + Number(n[2]) / Number(n[3]);
 	let r = /^(\d+)\/(\d+)$/.exec(t);
 	if (r) return Number(r[1]) / Number(r[2]);
 	let i = t.at(-1);
-	if (i in Br) {
+	if (i in Gr) {
 		let e = t.slice(0, -1).trim();
-		return (e ? Number(e) : 0) + Br[i];
+		return (e ? Number(e) : 0) + Gr[i];
 	}
 	return Number(t.replace(",", "."));
 }
-function Kr(e) {
-	let t = Ur.exec(e);
+function Zr(e) {
+	let t = Jr.exec(e);
 	if (!t) return null;
-	let [n, r, i, a, o] = t, s = [Gr(i)];
-	if (o !== void 0 && s.push(Gr(o)), s.some((e) => !Number.isFinite(e) || e <= 0)) return null;
+	let [n, r, i, a, o] = t, s = [Xr(i)];
+	if (o !== void 0 && s.push(Xr(o)), s.some((e) => !Number.isFinite(e) || e <= 0)) return null;
 	let c = e.slice(n.length);
 	return {
 		indent: r,
 		values: s,
 		separator: a ?? "",
 		rest: c,
-		metric: Wr.test(c)
+		metric: Yr.test(c)
 	};
 }
-var qr = [
+var Qr = [
 	[0, ""],
 	[.25, "¼"],
 	[1 / 3, "⅓"],
@@ -3928,12 +3980,12 @@ var qr = [
 	[.75, "¾"],
 	[1, ""]
 ];
-function Jr(e) {
+function $r(e) {
 	if (e >= 10) return String(Math.round(e));
-	let t = Math.floor(e), [n, r] = qr.reduce((n, r) => Math.abs(e - t - r[0]) < Math.abs(e - t - n[0]) ? r : n);
+	let t = Math.floor(e), [n, r] = Qr.reduce((n, r) => Math.abs(e - t - r[0]) < Math.abs(e - t - n[0]) ? r : n);
 	return n === 1 && (t += 1), t === 0 && !r ? "¼" : `${t || ""}${r}`;
 }
-function Yr(e, t) {
+function ei(e, t) {
 	let n, r = 0;
 	if (e >= 100) n = Math.round(e / 5) * 5;
 	else if (e >= 10) n = Math.round(e * 2) / 2, r = 1;
@@ -3943,26 +3995,26 @@ function Yr(e, t) {
 	}
 	return new Intl.NumberFormat(t, { maximumFractionDigits: r }).format(n);
 }
-function Xr(e, t, n) {
-	let r = Kr(e);
+function ti(e, t, n) {
+	let r = Zr(e);
 	return r ? {
 		indent: r.indent,
-		quantity: r.values.map((e) => r.metric ? Yr(e * t, n) : Jr(e * t)).join(r.separator),
+		quantity: r.values.map((e) => r.metric ? ei(e * t, n) : $r(e * t)).join(r.separator),
 		rest: r.rest
 	} : null;
 }
-function Zr(e, t, n) {
+function ni(e, t, n) {
 	if (t === 1) return e;
-	let r = Xr(e, t, n);
+	let r = ti(e, t, n);
 	return r ? `${r.indent}${r.quantity}${r.rest}` : e;
 }
 // src/print.ts
 var $ = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`);
-function Qr(e, t, n) {
+function ri(e, t, n) {
 	return Dr(e).map((e) => `${e.section ? `<h3>${$(e.section)}</h3>` : ""}<${t}>${e.items.map((e) => `<li>${$(n(e))}</li>`).join("")}</${t}>`).join("");
 }
-function $r(e, t, n, r = e.servings) {
-	let i = e.servings && r ? r / e.servings : 1, a = (e) => Zr(e.text, i, n), o = [
+function ii(e, t, n, r = e.servings) {
+	let i = e.servings && r ? r / e.servings : 1, a = (e) => ni(e.text, i, n), o = [
 		["prep_time", Q(e.prep_time, t)],
 		["cook_time", Q(e.cook_time, t)],
 		["total_time", Q(Tr(e), t)],
@@ -3995,41 +4047,41 @@ ${e.image_url ? `<img class="photo" src="${$(e.image_url)}" alt="">` : ""}
 ${e.categories.length ? `<div class="categories">${$(e.categories.join(" · "))}</div>` : ""}
 ${o ? `<div class="meta">${o}</div>` : ""}
 ${c(e.description)}
-${s(t("ingredients"), e.ingredients.length ? Qr(e.ingredients, "ul", a) : "")}
-${s(t("steps"), e.steps.length ? Qr(e.steps, "ol", (e) => e.text) : "")}
+${s(t("ingredients"), e.ingredients.length ? ri(e.ingredients, "ul", a) : "")}
+${s(t("steps"), e.steps.length ? ri(e.steps, "ol", (e) => e.text) : "")}
 ${s(t("notes"), c(e.notes))}
 ${e.source_url ? `<p class="source">${$(e.source_url)}</p>` : ""}
 </body>
 </html>`;
 }
-function ei(e, t, n, r = e.servings) {
+function ai(e, t, n, r = e.servings) {
 	let i = document.createElement("iframe");
-	i.style.cssText = "position:fixed;width:0;height:0;border:0;visibility:hidden", i.srcdoc = $r(e, t, n, r), i.addEventListener("load", () => {
+	i.style.cssText = "position:fixed;width:0;height:0;border:0;visibility:hidden", i.srcdoc = ii(e, t, n, r), i.addEventListener("load", () => {
 		let e = i.contentWindow;
 		e && (e.addEventListener("afterprint", () => i.remove()), setTimeout(() => i.remove(), 6e4), e.focus(), e.print());
 	}), document.body.append(i);
 }
 // src/views/recipe-view.ts
-var ti = "cookbook:large-text", ni = 1e3, ri = (e) => `cookbook:checks:${e}`;
-function ii(e) {
+var oi = "cookbook:large-text", si = 1e3, ci = (e) => `cookbook:checks:${e}`;
+function li(e) {
 	try {
 		return localStorage.getItem(e);
 	} catch {
 		return null;
 	}
 }
-function ai(e, t) {
+function ui(e, t) {
 	try {
 		t === null ? localStorage.removeItem(e) : localStorage.setItem(e, t);
 	} catch {}
 }
-var oi = class e extends w {
+var di = class extends w {
 	constructor(...e) {
-		super(...e), this.recipeId = "", this.recipe = null, this.servings = null, this.error = null, this.notFound = !1, this.checked = /* @__PURE__ */ new Set(), this.largeText = ii(ti) === "1", this.awake = !1, this.confirmDelete = !1, this.wakeLock = null, this.connection = new vr(this, {
+		super(...e), this.recipeId = "", this.recipe = null, this.servings = null, this.error = null, this.notFound = !1, this.checked = /* @__PURE__ */ new Set(), this.largeText = li(oi) === "1", this.awake = !1, this.confirmDelete = !1, this.keepAwake = new Ur(), this.connection = new vr(this, {
 			reload: () => void this.load({ silent: !0 }),
 			maxAge: gr
 		}), this.onVisibilityChange = () => {
-			this.awake && document.visibilityState === "visible" && this.requestWakeLock();
+			this.awake && this.keepAwake.resume().then((e) => this.awake = e);
 		};
 	}
 	static {
@@ -4054,20 +4106,20 @@ var oi = class e extends w {
 		super.connectedCallback(), document.addEventListener("visibilitychange", this.onVisibilityChange);
 	}
 	disconnectedCallback() {
-		super.disconnectedCallback(), document.removeEventListener("visibilitychange", this.onVisibilityChange), this.releaseWakeLock();
+		super.disconnectedCallback(), document.removeEventListener("visibilitychange", this.onVisibilityChange), this.keepAwake.disable();
 	}
 	willUpdate(e) {
 		e.has("recipeId") && this.recipeId && this.load();
 	}
 	async load({ silent: e = !1 } = {}) {
 		let t = this.recipeId;
-		e || (this.recipe = null, this.error = null, this.notFound = !1, this.checked = new Set(JSON.parse(ii(ri(t)) ?? "[]")));
+		e || (this.recipe = null, this.error = null, this.notFound = !1, this.checked = new Set(JSON.parse(li(ci(t)) ?? "[]")));
 		try {
 			let e = await new $e(this.hass).get(t);
 			if (t !== this.recipeId) return;
 			this.recipe = e, this.error = null, this.connection.loaded();
 			let n = Number(new URLSearchParams(location.search).get("parts"));
-			this.servings = e.servings && Number.isInteger(n) && n >= 1 && n <= ni ? n : e.servings;
+			this.servings = e.servings && Number.isInteger(n) && n >= 1 && n <= si ? n : e.servings;
 		} catch (n) {
 			if (t !== this.recipeId) return;
 			Sr(n) ? this.connection.connectionLost() : Qe(n) && n.code === "not_found" ? this.notFound = !0 : e && this.recipe ? console.error("[cookbook] reload failed", n) : this.error = wr(n, T(this.hass));
@@ -4080,7 +4132,7 @@ var oi = class e extends w {
 	setServings(e) {
 		let t = this.recipe?.servings;
 		if (!t) return;
-		this.servings = Math.min(ni, Math.max(1, e));
+		this.servings = Math.min(si, Math.max(1, e));
 		let n = new URLSearchParams(location.search);
 		this.servings === t ? n.delete("parts") : n.set("parts", String(this.servings));
 		let r = n.size ? `?${n}` : "";
@@ -4088,35 +4140,21 @@ var oi = class e extends w {
 	}
 	toggleCheck(e) {
 		let t = new Set(this.checked);
-		t.has(e) ? t.delete(e) : t.add(e), this.checked = t, ai(ri(this.recipeId), t.size ? JSON.stringify([...t]) : null);
+		t.has(e) ? t.delete(e) : t.add(e), this.checked = t, ui(ci(this.recipeId), t.size ? JSON.stringify([...t]) : null);
 	}
 	resetChecks() {
-		this.checked = /* @__PURE__ */ new Set(), ai(ri(this.recipeId), null);
+		this.checked = /* @__PURE__ */ new Set(), ui(ci(this.recipeId), null);
 	}
 	toggleLargeText() {
-		this.largeText = !this.largeText, ai(ti, this.largeText ? "1" : null);
-	}
-	static get wakeLockSupported() {
-		return window.isSecureContext && "wakeLock" in navigator;
-	}
-	async requestWakeLock() {
-		try {
-			this.wakeLock = await navigator.wakeLock.request("screen");
-		} catch {
-			this.awake = !1;
-		}
-	}
-	async releaseWakeLock() {
-		let e = this.wakeLock;
-		this.wakeLock = null, await e?.release().catch(() => void 0);
+		this.largeText = !this.largeText, ui(oi, this.largeText ? "1" : null);
 	}
 	async toggleAwake() {
-		this.awake = !this.awake, this.awake ? await this.requestWakeLock() : await this.releaseWakeLock();
+		this.awake = !this.awake, this.awake ? this.awake = await this.keepAwake.enable() : await this.keepAwake.disable();
 	}
 	async deleteRecipe() {
 		this.confirmDelete = !1;
 		try {
-			await new $e(this.hass).delete(this.recipeId), ai(ri(this.recipeId), null), E(Ze(), { replace: !0 });
+			await new $e(this.hass).delete(this.recipeId), ui(ci(this.recipeId), null), E(Ze(), { replace: !0 });
 		} catch (e) {
 			this.error = wr(e, T(this.hass));
 		}
@@ -4128,92 +4166,92 @@ var oi = class e extends w {
         <button class="btn" @click=${() => E(Ze())}>${e("back_to_list")}</button>
       </div>` : this.error ? S`<p class="message error">${this.error}</p>` : this.recipe ? this.renderRecipe(this.recipe, e) : S`<p class="message">${e("loading")}</p>`;
 	}
-	renderRecipe(t, n) {
-		let r = He(this.hass), i = [
+	renderRecipe(e, t) {
+		let n = He(this.hass), r = [
 			{
 				key: "prep_time",
 				icon: "mdi:knife",
-				value: Q(t.prep_time, n)
+				value: Q(e.prep_time, t)
 			},
 			{
 				key: "cook_time",
 				icon: "mdi:pot-steam-outline",
-				value: Q(t.cook_time, n)
+				value: Q(e.cook_time, t)
 			},
 			{
 				key: "total_time",
 				icon: "mdi:clock-outline",
-				value: Q(Tr(t), n)
+				value: Q(Tr(e), t)
 			}
-		], a = Er(t.updated_at, r);
+		], i = Er(e.updated_at, n);
 		return S`
       <div class="actions">
-        <button class="btn compact" title=${n("larger_text")} aria-pressed=${String(this.largeText)} @click=${this.toggleLargeText}>
-          <ha-icon icon="mdi:format-size"></ha-icon><span class="label">${n("larger_text")}</span>
+        <button class="btn compact" title=${t("larger_text")} aria-pressed=${String(this.largeText)} @click=${this.toggleLargeText}>
+          <ha-icon icon="mdi:format-size"></ha-icon><span class="label">${t("larger_text")}</span>
         </button>
-        ${e.wakeLockSupported ? S`<button class="btn compact awake" title=${n("keep_awake")} aria-pressed=${String(this.awake)} @click=${this.toggleAwake}>
-              <ha-icon icon="mdi:cellphone-screenshot"></ha-icon><span class="label">${n("keep_awake")}</span>
-            </button>` : C}
-        ${this.checked.size ? S`<button class="btn compact reset" title=${n("reset_checks")} @click=${this.resetChecks}>
-              <ha-icon icon="mdi:checkbox-blank-off-outline"></ha-icon><span class="label">${n("reset_checks")}</span>
+        <button class="btn compact awake" title=${t("keep_awake")} aria-pressed=${String(this.awake)} @click=${this.toggleAwake}>
+          <ha-icon icon="mdi:cellphone-screenshot"></ha-icon><span class="label">${t("keep_awake")}</span>
+        </button>
+        ${this.checked.size ? S`<button class="btn compact reset" title=${t("reset_checks")} @click=${this.resetChecks}>
+              <ha-icon icon="mdi:checkbox-blank-off-outline"></ha-icon><span class="label">${t("reset_checks")}</span>
             </button>` : C}
         <span class="spacer"></span>
-        <button class="btn primary edit" @click=${() => E(Ke(t.id))}>
-          <ha-icon icon="mdi:pencil"></ha-icon>${n("edit")}
+        <button class="btn primary edit" @click=${() => E(Ke(e.id))}>
+          <ha-icon icon="mdi:pencil"></ha-icon>${t("edit")}
         </button>
-        <button class="btn compact print" title=${n("print")} @click=${() => ei(t, n, r, this.servings)}>
-          <ha-icon icon="mdi:printer"></ha-icon><span class="label">${n("print")}</span>
+        <button class="btn compact print" title=${t("print")} @click=${() => ai(e, t, n, this.servings)}>
+          <ha-icon icon="mdi:printer"></ha-icon><span class="label">${t("print")}</span>
         </button>
-        ${this.hass.user?.is_admin ? S`<button class="btn compact danger delete" title=${n("delete")} @click=${() => this.confirmDelete = !0}>
-              <ha-icon icon="mdi:delete-outline"></ha-icon><span class="label">${n("delete")}</span>
+        ${this.hass.user?.is_admin ? S`<button class="btn compact danger delete" title=${t("delete")} @click=${() => this.confirmDelete = !0}>
+              <ha-icon icon="mdi:delete-outline"></ha-icon><span class="label">${t("delete")}</span>
             </button>` : C}
       </div>
 
       <article class="card">
-        ${t.image_url ? S`<img class="hero" src=${t.image_url} alt=${t.name} />` : C}
-        <h1>${t.name}</h1>
-        ${t.categories.length ? S`<div class="chips">${t.categories.map((e) => S`<span class="chip">${e}</span>`)}</div>` : C}
+        ${e.image_url ? S`<img class="hero" src=${e.image_url} alt=${e.name} />` : C}
+        <h1>${e.name}</h1>
+        ${e.categories.length ? S`<div class="chips">${e.categories.map((e) => S`<span class="chip">${e}</span>`)}</div>` : C}
         <div class="meta">
-          ${i.filter((e) => e.value).map((e) => S`<div class="meta-item">
+          ${r.filter((e) => e.value).map((e) => S`<div class="meta-item">
                 <ha-icon icon=${e.icon}></ha-icon>
-                <div><div class="muted label">${n(e.key)}</div><div>${e.value}</div></div>
+                <div><div class="muted label">${t(e.key)}</div><div>${e.value}</div></div>
               </div>`)}
-          ${this.renderServings(t, n)}
+          ${this.renderServings(e, t)}
         </div>
-        ${t.description ? S`<p class="text description">${t.description}</p>` : C}
+        ${e.description ? S`<p class="text description">${e.description}</p>` : C}
 
         <div class="columns">
-          ${t.ingredients.length ? S`<section class="ingredients">
-                <h2>${n("ingredients")}</h2>
-                ${this.renderItems(t.ingredients, "i", r)}
+          ${e.ingredients.length ? S`<section class="ingredients">
+                <h2>${t("ingredients")}</h2>
+                ${this.renderItems(e.ingredients, "i", n)}
               </section>` : C}
-          ${t.steps.length ? S`<section class="steps">
-                <h2>${n("steps")}</h2>
-                ${this.renderItems(t.steps, "s", r)}
+          ${e.steps.length ? S`<section class="steps">
+                <h2>${t("steps")}</h2>
+                ${this.renderItems(e.steps, "s", n)}
               </section>` : C}
         </div>
 
-        ${t.notes ? S`<section class="notes"><h2>${n("notes")}</h2><p class="text">${t.notes}</p></section>` : C}
+        ${e.notes ? S`<section class="notes"><h2>${t("notes")}</h2><p class="text">${e.notes}</p></section>` : C}
 
         <footer class="muted">
-          ${t.source_url ? S`<a href=${t.source_url} target="_blank" rel="noopener noreferrer">
-                <ha-icon icon="mdi:open-in-new"></ha-icon>${n("view_source")}
+          ${e.source_url ? S`<a href=${e.source_url} target="_blank" rel="noopener noreferrer">
+                <ha-icon icon="mdi:open-in-new"></ha-icon>${t("view_source")}
               </a>` : C}
           <span class="updated">
-            ${t.updated_by_name ? n("updated_by", {
-			name: t.updated_by_name,
-			date: a
-		}) : n("updated_on", { date: a })}
+            ${e.updated_by_name ? t("updated_by", {
+			name: e.updated_by_name,
+			date: i
+		}) : t("updated_on", { date: i })}
           </span>
         </footer>
       </article>
 
       <cookbook-confirm-dialog
         .open=${this.confirmDelete}
-        .heading=${n("delete_confirm_title")}
-        .text=${n("delete_confirm_text", { name: t.name })}
-        .confirmLabel=${n("delete")}
-        .cancelLabel=${n("cancel")}
+        .heading=${t("delete_confirm_title")}
+        .text=${t("delete_confirm_text", { name: e.name })}
+        .confirmLabel=${t("delete")}
+        .cancelLabel=${t("cancel")}
         @confirm=${this.deleteRecipe}
         @cancel=${() => this.confirmDelete = !1}
       ></cookbook-confirm-dialog>
@@ -4262,7 +4300,7 @@ var oi = class e extends w {
     </div>`;
 	}
 	renderIngredientText(e, t) {
-		let n = this.factor === 1 ? null : Xr(e, this.factor, t);
+		let n = this.factor === 1 ? null : ti(e, this.factor, t);
 		return n ? S`${n.indent}<strong class="scaled">${n.quantity}</strong>${n.rest}` : e;
 	}
 	renderItems(e, t, n) {
@@ -4488,9 +4526,9 @@ var oi = class e extends w {
     `];
 	}
 };
-customElements.get("cookbook-recipe-view") || customElements.define("cookbook-recipe-view", oi);
+customElements.get("cookbook-recipe-view") || customElements.define("cookbook-recipe-view", di);
 // src/cookbook-panel.ts
-var si = class extends w {
+var fi = class extends w {
 	constructor(...e) {
 		super(...e), this.narrow = !1;
 	}
@@ -4568,4 +4606,4 @@ var si = class extends w {
     `];
 	}
 };
-customElements.get("cookbook-panel") || customElements.define("cookbook-panel", si);
+customElements.get("cookbook-panel") || customElements.define("cookbook-panel", fi);

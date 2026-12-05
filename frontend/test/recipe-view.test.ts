@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { KeepAwake } from "../src/keep-awake";
 import * as print from "../src/print";
 import { rememberListSearch } from "../src/router";
 import type { CookbookRecipeView } from "../src/views/recipe-view";
@@ -118,7 +119,7 @@ describe("recipe view", () => {
   it("keeps a label on icon-only buttons and on edit", async () => {
     const el = await view(setup({ admin: true }).hass);
     const compact = $$<HTMLButtonElement>(el, ".actions .btn.compact");
-    expect(compact.map((b) => b.title)).toEqual(["Texte agrandi", "Imprimer", "Supprimer"]);
+    expect(compact.map((b) => b.title)).toEqual(["Texte agrandi", "Garder l'écran allumé", "Imprimer", "Supprimer"]);
     // The label stays in the button (accessible name), only hidden on touch screens.
     for (const button of compact) expect(button.querySelector(".label")!.textContent).toBe(button.title);
     expect($(el, ".actions .edit")!.classList.contains("compact")).toBe(false);
@@ -132,27 +133,47 @@ describe("recipe view", () => {
     expect(localStorage.getItem("cookbook:large-text")).toBe("1");
   });
 
-  it("keeps the screen on when supported", async () => {
-    const release = vi.fn(async () => undefined);
-    const request = vi.fn(async () => ({ release }));
-    vi.stubGlobal("isSecureContext", true);
-    Object.defineProperty(navigator, "wakeLock", { value: { request }, configurable: true });
+  it("keeps the screen on", async () => {
+    const enable = vi.spyOn(KeepAwake.prototype, "enable").mockResolvedValue(true);
+    const disable = vi.spyOn(KeepAwake.prototype, "disable").mockResolvedValue();
+    const el = await view(setup().hass);
+    const button = $<HTMLButtonElement>(el, ".awake")!;
 
+    button.click();
+    await settle(el);
+    expect(enable).toHaveBeenCalled();
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+
+    button.click();
+    await settle(el);
+    expect(disable).toHaveBeenCalled();
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("unpresses the keep-awake button when it is refused", async () => {
+    vi.spyOn(KeepAwake.prototype, "enable").mockResolvedValue(false);
     const el = await view(setup().hass);
     $<HTMLButtonElement>(el, ".awake")!.click();
     await settle(el);
-    expect(request).toHaveBeenCalledWith("screen");
-
-    el.remove();
-    await Promise.resolve();
-    expect(release).toHaveBeenCalled();
-    delete (navigator as { wakeLock?: unknown }).wakeLock;
-    vi.unstubAllGlobals();
+    expect($(el, ".awake")!.getAttribute("aria-pressed")).toBe("false");
   });
 
-  it("hides the keep-awake button without Wake Lock support", async () => {
+  it("takes the screen lock back when the page is visible again, and releases it on leaving", async () => {
+    vi.spyOn(KeepAwake.prototype, "enable").mockResolvedValue(true);
+    const resume = vi.spyOn(KeepAwake.prototype, "resume").mockResolvedValue(true);
+    const disable = vi.spyOn(KeepAwake.prototype, "disable").mockResolvedValue();
     const el = await view(setup().hass);
-    expect($(el, ".awake")).toBeNull();
+
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(resume).not.toHaveBeenCalled(); // not enabled
+
+    $<HTMLButtonElement>(el, ".awake")!.click();
+    await settle(el);
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(resume).toHaveBeenCalled();
+
+    el.remove();
+    expect(disable).toHaveBeenCalled();
   });
 
   it("prints the recipe", async () => {

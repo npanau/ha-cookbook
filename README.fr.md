@@ -58,9 +58,10 @@ où elle a été prise. Elles ne sont visibles que par les utilisateurs connect�
 ## Garder l'écran allumé en cuisine
 
 Sur une recette, *Garder l'écran allumé* empêche le téléphone ou la tablette de se mettre en veille.
-Les navigateurs ne l'autorisent qu'en **HTTPS** : le bouton est masqué quand Home Assistant est ouvert
-avec une adresse `http://`. C'est aussi le cas dans l'application Home Assistant, qui passe sur
-l'*URL interne* sur le Wi-Fi de la maison : si cette URL est en `http://…`, le bouton n'y apparaît pas.
+En **HTTPS**, le panneau utilise le verrouillage d'écran du navigateur (Screen Wake Lock). Avec une adresse
+`http://` (souvent l'*URL interne* sur laquelle passe l'application Home Assistant sur le Wi-Fi de la
+maison), les navigateurs ne le proposent pas : le panneau lit alors une minuscule vidéo invisible et muette,
+qui garde l'écran allumé de la même façon (sans couper la musique ou un podcast).
 
 ## Développement
 

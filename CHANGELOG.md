@@ -5,9 +5,20 @@ when a version is published. Earlier versions: see the [GitHub releases](https:/
 
 ## Unreleased
 
+### Changed
+
+- *Keep screen on* is now available with an `http://` address too (such as the internal URL of the Home
+  Assistant app at home), where browsers have no Screen Wake Lock: the panel plays a tiny invisible, muted
+  video instead. It also takes over when the wake lock is refused (battery saver).
+
 ### Documentation
 
 - Screenshots in the README (`make screenshots` regenerates them on the throwaway E2E Home Assistant).
+
+### Maintenance
+
+- astral-sh/setup-uv action 10.4.0 (#11)
+- Frontend dev dependencies: Vite 8.4.0, Vitest 5.1.2 (#12)
 
 ## 0.1.3
 

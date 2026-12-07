@@ -32,8 +32,8 @@ A recipe manager that lives in a Home Assistant sidebar panel. No extra account:
 
 ## Importing a recipe from a URL
 
-*Import* (next to *New recipe*) reads a recipe page and opens it in the editor, so you can check
-and fix it before saving. Nothing is saved until you do.
+*New recipe* starts with an *Import from a website* card: paste the address of a recipe page and the
+editor is filled with it, so you can check and fix it before saving. Nothing is saved until you do.
 
 - Parsing is done by [recipe-scrapers](https://github.com/hhursev/recipe-scrapers), which knows
   [hundreds of sites](https://docs.recipe-scrapers.com/getting-started/supported-sites/) (Marmiton

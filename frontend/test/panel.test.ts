@@ -36,7 +36,11 @@ describe("panel", () => {
   });
 
   it("shows the editor for new and edit routes", async () => {
-    expect($(await panel("/new"), "cookbook-recipe-editor")).not.toBeNull();
+    // A new recipe: the editor inside the view that offers the import from a URL.
+    for (const path of ["/new", "/import"]) {
+      const view = $(await panel(path), "cookbook-recipe-import")!;
+      expect(view.shadowRoot!.querySelector("cookbook-recipe-editor")).not.toBeNull();
+    }
     const el = await panel("/edit/r1");
     const editor = $(el, "cookbook-recipe-editor") as HTMLElement & { recipeId: string };
     expect(editor.recipeId).toBe("r1");
@@ -50,8 +54,8 @@ describe("panel", () => {
     expect(spy).toHaveBeenCalledWith("/cookbook/recipe/r1");
   });
 
-  it("shows the import view, which guards the back arrow too", async () => {
-    const el = await panel("/import");
+  it("lets the new recipe view guard the back arrow too", async () => {
+    const el = await panel("/new");
     const view = $(el, "cookbook-recipe-import") as HTMLElement & { requestLeave(url: string): void };
     const spy = vi.spyOn(view, "requestLeave").mockImplementation(() => undefined);
     $<HTMLButtonElement>(el, ".back")!.click();

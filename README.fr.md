@@ -32,8 +32,9 @@ Un gestionnaire de recettes intégré à Home Assistant, dans un panneau de la b
 
 ## Importer une recette depuis une URL
 
-*Importer* (à côté de *Nouvelle recette*) lit une page de recette et l'ouvre dans l'éditeur, pour la
-vérifier et la corriger avant de l'enregistrer. Rien n'est enregistré tant que vous ne le faites pas.
+*Nouvelle recette* commence par un encart *Importer depuis un site* : collez l'adresse d'une page de
+recette, l'éditeur est rempli avec, pour la vérifier et la corriger avant de l'enregistrer. Rien n'est
+enregistré tant que vous ne le faites pas.
 
 - L'analyse est faite par [recipe-scrapers](https://github.com/hhursev/recipe-scrapers), qui connaît
   [des centaines de sites](https://docs.recipe-scrapers.com/getting-started/supported-sites/), dont

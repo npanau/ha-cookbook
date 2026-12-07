@@ -28,7 +28,6 @@ export function editUrl(id: string): string {
 }
 
 export const NEW_URL = `${PANEL_PREFIX}/new`;
-export const IMPORT_URL = `${PANEL_PREFIX}/import`;
 
 /** Navigate inside HA the same way the HA frontend does. */
 export function navigate(url: string, options: { replace?: boolean } = {}): void {

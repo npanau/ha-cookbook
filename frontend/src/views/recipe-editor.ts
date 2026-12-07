@@ -110,7 +110,10 @@ export type PhotoChange =
   | { kind: "url"; url: string }
   | { kind: "remove" };
 
-/** Recipe creation (no recipeId) and edition. */
+/**
+ * Recipe creation (no recipeId) and edition. Content of the `intro` slot (import from a URL, for
+ * a new recipe) is shown under the title, above the form.
+ */
 export class CookbookRecipeEditor extends LitElement {
   static properties = {
     hass: { attribute: false },
@@ -417,6 +420,7 @@ export class CookbookRecipeEditor extends LitElement {
           </div>`
         : nothing}
       ${this.error ? html`<p class="banner error" role="alert">${this.error}</p>` : nothing}
+      <slot name="intro"></slot>
 
       <section class="card photo">
         <cookbook-photo-input

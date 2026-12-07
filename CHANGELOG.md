@@ -3,6 +3,14 @@
 Changes waiting for the next release are listed under **Unreleased**; they become the GitHub release notes
 when a version is published. Earlier versions: see the [GitHub releases](https://github.com/npanau/ha-cookbook/releases).
 
+## Unreleased
+
+### Changed
+
+- A single *New recipe* button: the import from a URL is now offered at the top of the new recipe
+  form (*Import from a website*), where it can't be missed, instead of a separate *Import* button next
+  to it. Importing after typing part of a recipe asks before replacing it.
+
 ## 0.1.4
 
 ### Changed

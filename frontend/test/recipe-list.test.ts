@@ -181,11 +181,10 @@ describe("recipe list", () => {
     expect(cards[1].querySelector("img")).toBeNull();
   });
 
-  it("opens the import view", async () => {
+  it("has a single add button: import is offered in the new recipe view", async () => {
     const { hass } = setup();
     const el = await mount<CookbookRecipeList>("cookbook-recipe-list", { hass });
-    $<HTMLButtonElement>(el, ".import")!.click();
-    expect(location.pathname).toBe("/cookbook/import");
+    expect($$(el, ".top .btn")).toHaveLength(1);
   });
 
   it("shows API errors", async () => {

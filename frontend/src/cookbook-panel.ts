@@ -24,7 +24,7 @@ class CookbookPanel extends LitElement {
   /** Back arrow: editor -> recipe (or list for a new one), recipe -> list. */
   private back(view: View) {
     const target = view.name === "edit" ? recipeUrl(view.id) : listUrl();
-    // The editor (or the import view, which may contain one) can ask before leaving.
+    // The editor (or the new recipe view, which contains one) can ask before leaving.
     const guard = this.renderRoot.querySelector<HTMLElement & Pick<CookbookRecipeEditor, "requestLeave">>(
       "cookbook-recipe-editor, cookbook-recipe-import",
     );
@@ -53,10 +53,8 @@ class CookbookPanel extends LitElement {
           ? html`<cookbook-recipe-list .hass=${this.hass}></cookbook-recipe-list>`
           : view.name === "recipe"
             ? html`<cookbook-recipe-view .hass=${this.hass} .recipeId=${view.id}></cookbook-recipe-view>`
-            : view.name === "new"
-              ? html`<cookbook-recipe-editor .hass=${this.hass}></cookbook-recipe-editor>`
-              : view.name === "import"
-                ? html`<cookbook-recipe-import .hass=${this.hass}></cookbook-recipe-import>`
+            : view.name === "new" || view.name === "import"
+              ? html`<cookbook-recipe-import .hass=${this.hass}></cookbook-recipe-import>`
               : view.name === "edit"
                 ? html`<cookbook-recipe-editor .hass=${this.hass} .recipeId=${view.id}></cookbook-recipe-editor>`
                 : html`<div class="message">

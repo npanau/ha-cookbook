@@ -38,9 +38,10 @@ async function analyze(el: CookbookRecipeImport, url: string) {
 }
 
 const editorOf = (el: Element) => $<CookbookRecipeEditor>(el, "cookbook-recipe-editor");
+const nameOf = (editor: Element) => $<HTMLInputElement>(editor, '[name="name"]')!.value;
 
 describe("recipe import", () => {
-  beforeEach(() => history.replaceState(null, "", "/cookbook/import"));
+  beforeEach(() => history.replaceState(null, "", "/cookbook/new"));
   afterEach(() => {
     document.body.innerHTML = "";
   });
@@ -50,7 +51,23 @@ describe("recipe import", () => {
     expect(siteName("not a url")).toBe("not a url");
   });
 
-  it("analyzes the page and opens the editor prefilled", async () => {
+  it("offers the import above an empty editor", async () => {
+    const { hass } = setup();
+    const el = await mount<CookbookRecipeImport>("cookbook-recipe-import", { hass });
+    const editor = editorOf(el)!;
+    await settle(editor);
+    // The card is slotted under the editor's title.
+    const card = $(el, ".import")!;
+    expect(card.parentElement).toBe(editor);
+    expect(card.slot).toBe("intro");
+    expect($(editor, 'slot[name="intro"]')).not.toBeNull();
+    expect(card.querySelector("h2")!.textContent).toBe("Importer depuis un site");
+    expect($<HTMLButtonElement>(el, ".analyze")!.textContent!.trim()).toBe("Importer");
+    expect(nameOf(editor)).toBe("");
+    expect(editor.dirty).toBe(false);
+  });
+
+  it("analyzes the page and fills the editor", async () => {
     const { hass, callWS } = setup();
     const el = await mount<CookbookRecipeImport>("cookbook-recipe-import", { hass });
     expect($<HTMLButtonElement>(el, ".analyze")!.disabled).toBe(true);
@@ -67,6 +84,39 @@ describe("recipe import", () => {
     expect($(editor, ".imported")!.textContent).toContain("Importée depuis marmiton.org");
     // Not saved yet: leaving asks for confirmation.
     expect(editor.dirty).toBe(true);
+    // The import card has done its job.
+    expect($(el, ".import")).toBeNull();
+  });
+
+  it("asks before replacing what was already typed", async () => {
+    const { hass, callWS } = setup();
+    const el = await mount<CookbookRecipeImport>("cookbook-recipe-import", { hass });
+    const editor = editorOf(el)!;
+    await settle(editor);
+    const name = $<HTMLInputElement>(editor, '[name="name"]')!;
+    name.value = "Ma recette";
+    name.dispatchEvent(new Event("input"));
+    await settle(editor);
+
+    await analyze(el, "https://www.marmiton.org/x");
+    const dialog = $(el, "cookbook-confirm-dialog") as HTMLElement & { open: boolean };
+    expect(dialog.open).toBe(true);
+    expect(callWS).not.toHaveBeenCalledWith(expect.objectContaining({ type: "cookbook/scrape" }));
+
+    // Cancel keeps the form.
+    dialog.dispatchEvent(new CustomEvent("cancel"));
+    await settle(el);
+    expect(dialog.open).toBe(false);
+    expect(nameOf(editor)).toBe("Ma recette");
+
+    // Replace imports.
+    $<HTMLButtonElement>(el, ".analyze")!.click();
+    await settle(el);
+    dialog.dispatchEvent(new CustomEvent("confirm"));
+    await settle(el);
+    await settle(editor);
+    expect(callWS).toHaveBeenCalledWith({ type: "cookbook/scrape", url: "https://www.marmiton.org/x" });
+    expect(nameOf(editor)).toBe("Crème brûlée");
   });
 
   it("passes the photo of the page to the preview", async () => {
@@ -109,7 +159,8 @@ describe("recipe import", () => {
     const el = await mount<CookbookRecipeImport>("cookbook-recipe-import", { hass });
     await analyze(el, "https://x.fr");
     expect($(el, '[role="alert"]')!.textContent).toBe(message);
-    expect(editorOf(el)).toBeNull();
+    // The empty editor stays, to try another address or type the recipe.
+    expect(nameOf(editorOf(el)!)).toBe("");
   });
 
   it("does not offer a page already imported", async () => {
@@ -119,7 +170,7 @@ describe("recipe import", () => {
     await analyze(el, "https://www.marmiton.org/x");
     expect($(el, ".duplicate")!.textContent).toContain("Cette recette est déjà dans le livre : « Ma crème brûlée ».");
     // One recipe per source URL: no preview to save a second copy.
-    expect(editorOf(el)).toBeNull();
+    expect(nameOf(editorOf(el)!)).toBe("");
 
     const open = $<HTMLButtonElement>(el, ".open-duplicate")!;
     expect(open.textContent!.trim()).toBe("Voir la recette");
@@ -143,16 +194,19 @@ describe("recipe import", () => {
     const el = await mount<CookbookRecipeImport>("cookbook-recipe-import", { hass });
     await settle(el);
     expect(callWS).toHaveBeenCalledWith({ type: "cookbook/scrape", url: "https://www.marmiton.org/x" });
-    expect(editorOf(el)).not.toBeNull();
+    const editor = editorOf(el)!;
+    await settle(editor);
+    expect(nameOf(editor)).toBe("Crème brûlée");
   });
 
-  it("asks the editor before leaving, or leaves directly without a preview", async () => {
+  it("lets the editor decide before leaving", async () => {
     const { hass } = setup();
     const el = await mount<CookbookRecipeImport>("cookbook-recipe-import", { hass });
+    // Empty form: leaves directly.
     el.requestLeave("/cookbook");
     expect(location.pathname).toBe("/cookbook");
 
-    history.replaceState(null, "", "/cookbook/import");
+    history.replaceState(null, "", "/cookbook/new");
     await analyze(el, "https://www.marmiton.org/x");
     const spy = vi.spyOn(editorOf(el)!, "requestLeave");
     el.requestLeave("/cookbook");

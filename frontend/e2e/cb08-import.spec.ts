@@ -7,16 +7,22 @@ const SITE = "http://recipes-site:8000";
 test("CB08 : importer une recette depuis une URL", async ({ cookbook, uid }) => {
   const { page } = cookbook;
   const url = `${SITE}/tarte-aux-poires.html?t=${uid}`;
+  // Single entry point: "New recipe" offers the import at the top of the empty form.
   await cookbook.goto();
-  await cookbook.panel.locator("cookbook-recipe-list .top").getByRole("button", { name: "Importer" }).click();
-  await expect(page).toHaveURL(/\/cookbook\/import$/);
+  const top = cookbook.panel.locator("cookbook-recipe-list .top");
+  await expect(top.getByRole("button")).toHaveCount(1);
+  await top.getByRole("button", { name: "Nouvelle recette" }).click();
+  await expect(page).toHaveURL(/\/cookbook\/new$/);
 
   const view = cookbook.panel.locator("cookbook-recipe-import");
-  await view.getByRole("textbox", { name: "Adresse de la recette" }).fill(url);
-  await view.getByRole("button", { name: "Analyser" }).click();
+  const card = view.locator("section.import");
+  await expect(card.getByRole("heading", { name: "Importer depuis un site" })).toBeVisible();
+  await card.getByRole("textbox", { name: "Adresse de la recette" }).fill(url);
+  await card.getByRole("button", { name: "Importer", exact: true }).click();
 
   // Preview = the editor, prefilled; the marketing suffix of the title is removed.
   const editor = view.locator("cookbook-recipe-editor");
+  await expect(card).toHaveCount(0);
   await expect(editor.locator('input[name="name"]')).toHaveValue("Tarte aux poires et amandes");
   await expect(editor.getByRole("status")).toContainText("Importée depuis recipes-site");
   await expect(editor.locator('input[name="servings"]')).toHaveValue("6");
@@ -39,7 +45,7 @@ test("CB08 : importer une recette depuis une URL", async ({ cookbook, uid }) => 
   // The same address again: no second copy, the existing recipe is pointed out.
   await cookbook.goto(`/import?url=${encodeURIComponent(url)}`);
   await expect(view.locator(".duplicate")).toContainText(`déjà dans le livre : « Tarte aux poires ${uid} »`);
-  await expect(view.locator("cookbook-recipe-editor")).toHaveCount(0);
+  await expect(editor.locator('input[name="name"]')).toHaveValue("");
   await view.getByRole("button", { name: "Voir la recette" }).click();
   await expect(sheet.getByRole("heading", { level: 1 })).toHaveText(`Tarte aux poires ${uid}`);
 
@@ -65,4 +71,23 @@ test("CB08 : quitter l'aperçu sans l'enregistrer demande confirmation", async (
   await expect(editor.locator('input[name="name"]')).toHaveValue("Tarte aux poires et amandes");
   await cookbook.panel.getByRole("button", { name: "Retour" }).click();
   await expect(editor.getByRole("alertdialog")).toContainText("Quitter sans enregistrer ?");
+});
+
+test("CB08 : importer après avoir commencé la saisie demande confirmation", async ({ cookbook, uid }) => {
+  await cookbook.goto("/new");
+  const view = cookbook.panel.locator("cookbook-recipe-import");
+  const editor = view.locator("cookbook-recipe-editor");
+  await editor.locator('input[name="name"]').fill(`Brouillon ${uid}`);
+
+  const card = view.locator("section.import");
+  await card.getByRole("textbox", { name: "Adresse de la recette" }).fill(`${SITE}/tarte-aux-poires.html?t=${uid}`);
+  await card.getByRole("button", { name: "Importer", exact: true }).click();
+  const dialog = view.getByRole("alertdialog");
+  await expect(dialog).toContainText("Remplacer votre saisie ?");
+  await dialog.getByRole("button", { name: "Annuler" }).click();
+  await expect(editor.locator('input[name="name"]')).toHaveValue(`Brouillon ${uid}`);
+
+  await card.getByRole("button", { name: "Importer", exact: true }).click();
+  await dialog.getByRole("button", { name: "Remplacer" }).click();
+  await expect(editor.locator('input[name="name"]')).toHaveValue("Tarte aux poires et amandes");
 });

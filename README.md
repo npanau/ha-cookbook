@@ -58,8 +58,8 @@ logged-in Home Assistant users.
 
 On a recipe, *Keep screen on* stops the phone or tablet from going to sleep. Over **HTTPS**, it uses the
 browser's Screen Wake Lock. With an `http://` address (often the *internal URL* the Home Assistant app
-switches to on your home Wi-Fi), browsers do not offer it: the panel then plays a tiny invisible, muted
-video, which keeps the screen on the same way (it does not interrupt music or podcasts).
+switches to on your home Wi-Fi), browsers do not offer it: the panel then plays a tiny invisible, silent
+video, which keeps the screen on the same way. On Android, this may interrupt the music of another app.
 
 ## Development
 

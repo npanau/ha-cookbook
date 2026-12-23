@@ -6,13 +6,23 @@ export function wakeLockSupported(): boolean {
   return window.isSecureContext && "wakeLock" in navigator;
 }
 
+type AudioSessionNavigator = Navigator & { audioSession?: { type: string } };
+
+/** WebKit only: "ambient" mixes our silent track with the music of other apps instead of stopping it. */
+function setAudioSession(type: "ambient" | "auto"): void {
+  const session = (navigator as AudioSessionNavigator).audioSession;
+  if (session) session.type = type;
+}
+
 /**
  * Keeps the screen on, with or without the Screen Wake Lock API.
  *
  * Home Assistant is often opened with an http:// address (the app's internal URL at home), where the API does
- * not exist. Fallback, as NoSleep.js does: play a tiny muted video, invisible, inline. Browsers keep the screen
- * on while a video plays; WebKit only for a video with an audio track (silent here) that is not looping, hence
- * the jump back before the end instead of `loop`.
+ * not exist. Fallback, as NoSleep.js does: play a tiny video, invisible, inline, with a silent audio track.
+ *
+ * The video must NOT be muted: WebKit (HTMLMediaElement::shouldDisableSleep) and Chromium (VideoWakeLock, for a
+ * video this small) both let the screen sleep during a muted video, even though it plays. WebKit also ignores
+ * looping videos, hence the jump back before the end instead of `loop`.
  *
  * `assets/keep-awake.{mp4,webm}` (black, 16×16, silent audio, 3 s, 2-3 KB; WebM for browsers without H.264)
  * were made with:
@@ -64,6 +74,7 @@ export class KeepAwake {
   }
 
   private async playVideo(): Promise<boolean> {
+    setAudioSession("ambient");
     const video = (this.video ??= createVideo());
     try {
       await video.play();
@@ -82,6 +93,7 @@ export class KeepAwake {
       this.video.pause();
       this.video.remove();
       this.video = null;
+      setAudioSession("auto");
     }
     await lock?.release().catch(() => undefined);
   }
@@ -89,9 +101,7 @@ export class KeepAwake {
 
 function createVideo(): HTMLVideoElement {
   const video = document.createElement("video");
-  // Muted and inline: allowed to play without taking over the sound (music, podcast) or the screen.
-  video.muted = true;
-  video.setAttribute("muted", "");
+  // Never muted, see KeepAwake. Inline: does not go full screen on iPhone.
   video.setAttribute("playsinline", "");
   video.setAttribute("disableremoteplayback", "");
   video.setAttribute("aria-hidden", "true");

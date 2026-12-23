@@ -3,12 +3,17 @@
 Changes waiting for the next release are listed under **Unreleased**; they become the GitHub release notes
 when a version is published. Earlier versions: see the [GitHub releases](https://github.com/npanau/ha-cookbook/releases).
 
-## Unreleased
+## 0.1.6
 
 ### Fixed
 
 - *Keep screen on* had no effect with an `http://` address: browsers let the screen sleep during a muted
   video. The invisible video is no longer muted (its sound track is silent).
+
+### Maintenance
+
+- astral-sh/setup-uv action 10.4.2 (#13)
+- Frontend dev dependencies: Playwright 1.66.1, TypeScript 7.1.2, Vite 8.4.4 (#14)
 
 ## 0.1.5
 

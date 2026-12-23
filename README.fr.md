@@ -61,8 +61,8 @@ où elle a été prise. Elles ne sont visibles que par les utilisateurs connect�
 Sur une recette, *Garder l'écran allumé* empêche le téléphone ou la tablette de se mettre en veille.
 En **HTTPS**, le panneau utilise le verrouillage d'écran du navigateur (Screen Wake Lock). Avec une adresse
 `http://` (souvent l'*URL interne* sur laquelle passe l'application Home Assistant sur le Wi-Fi de la
-maison), les navigateurs ne le proposent pas : le panneau lit alors une minuscule vidéo invisible et muette,
-qui garde l'écran allumé de la même façon (sans couper la musique ou un podcast).
+maison), les navigateurs ne le proposent pas : le panneau lit alors une minuscule vidéo invisible et silencieuse,
+qui garde l'écran allumé de la même façon. Sur Android, cela peut interrompre la musique d'une autre application.
 
 ## Développement
 

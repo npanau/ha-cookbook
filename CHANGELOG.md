@@ -3,6 +3,13 @@
 Changes waiting for the next release are listed under **Unreleased**; they become the GitHub release notes
 when a version is published. Earlier versions: see the [GitHub releases](https://github.com/npanau/ha-cookbook/releases).
 
+## Unreleased
+
+### Fixed
+
+- *Keep screen on* had no effect with an `http://` address: browsers let the screen sleep during a muted
+  video. The invisible video is no longer muted (its sound track is silent).
+
 ## 0.1.5
 
 ### Changed

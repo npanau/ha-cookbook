@@ -3914,7 +3914,11 @@ var zr = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAWC
 function Vr() {
 	return window.isSecureContext && "wakeLock" in navigator;
 }
-var Hr = class {
+function Hr(e) {
+	let t = navigator.audioSession;
+	t && (t.type = e);
+}
+var Ur = class {
 	constructor() {
 		this.wanted = !1, this.lock = null, this.video = null;
 	}
@@ -3936,7 +3940,8 @@ var Hr = class {
 		return this.playVideo();
 	}
 	async playVideo() {
-		let e = this.video ??= Ur();
+		Hr("ambient");
+		let e = this.video ??= Wr();
 		try {
 			await e.play();
 		} catch (e) {
@@ -3946,12 +3951,12 @@ var Hr = class {
 	}
 	async release() {
 		let e = this.lock;
-		this.lock = null, this.video &&= (this.video.pause(), this.video.remove(), null), await e?.release().catch(() => void 0);
+		this.lock = null, this.video && (this.video.pause(), this.video.remove(), this.video = null, Hr("auto")), await e?.release().catch(() => void 0);
 	}
 };
-function Ur() {
+function Wr() {
 	let e = document.createElement("video");
-	e.muted = !0, e.setAttribute("muted", ""), e.setAttribute("playsinline", ""), e.setAttribute("disableremoteplayback", ""), e.setAttribute("aria-hidden", "true"), e.tabIndex = -1, e.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;z-index:-1";
+	e.setAttribute("playsinline", ""), e.setAttribute("disableremoteplayback", ""), e.setAttribute("aria-hidden", "true"), e.tabIndex = -1, e.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;z-index:-1";
 	for (let [t, n] of [[zr, "video/mp4; codecs=\"avc1.42E01E, mp4a.40.2\""], [Br, "video/webm; codecs=\"vp8, opus\""]]) {
 		let r = document.createElement("source");
 		r.src = t, r.type = n, e.append(r);
@@ -3961,41 +3966,41 @@ function Ur() {
 	}), document.body.append(e), e;
 }
 // src/quantity.ts
-var Wr = {
+var Gr = {
 	"½": .5,
 	"¼": .25,
 	"¾": .75,
 	"⅓": 1 / 3,
 	"⅔": 2 / 3,
 	"⅛": 1 / 8
-}, Gr = Object.keys(Wr).join(""), Kr = `(?:\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:[.,]\\d+)?(?:\\s?[${Gr}])?|[${Gr}])`, qr = RegExp(`^(\\s*)(${Kr})(?:(\\s*(?:à|-|–|ou)\\s*)(${Kr}))?`, "i"), Jr = /^\s?(?:kg|g|gr|mg|ml|cl|dl|l|litres?|grammes?|kilos?|kilogrammes?|millilitres?|centilitres?)(?![\p{L}])/iu;
-function Yr(e) {
+}, Kr = Object.keys(Gr).join(""), qr = `(?:\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:[.,]\\d+)?(?:\\s?[${Kr}])?|[${Kr}])`, Jr = RegExp(`^(\\s*)(${qr})(?:(\\s*(?:à|-|–|ou)\\s*)(${qr}))?`, "i"), Yr = /^\s?(?:kg|g|gr|mg|ml|cl|dl|l|litres?|grammes?|kilos?|kilogrammes?|millilitres?|centilitres?)(?![\p{L}])/iu;
+function Xr(e) {
 	let t = e.trim(), n = /^(\d+)\s+(\d+)\/(\d+)$/.exec(t);
 	if (n) return Number(n[1]) + Number(n[2]) / Number(n[3]);
 	let r = /^(\d+)\/(\d+)$/.exec(t);
 	if (r) return Number(r[1]) / Number(r[2]);
 	let i = t.at(-1);
-	if (i in Wr) {
+	if (i in Gr) {
 		let e = t.slice(0, -1).trim();
-		return (e ? Number(e) : 0) + Wr[i];
+		return (e ? Number(e) : 0) + Gr[i];
 	}
 	return Number(t.replace(",", "."));
 }
-function Xr(e) {
-	let t = qr.exec(e);
+function Zr(e) {
+	let t = Jr.exec(e);
 	if (!t) return null;
-	let [n, r, i, a, o] = t, s = [Yr(i)];
-	if (o !== void 0 && s.push(Yr(o)), s.some((e) => !Number.isFinite(e) || e <= 0)) return null;
+	let [n, r, i, a, o] = t, s = [Xr(i)];
+	if (o !== void 0 && s.push(Xr(o)), s.some((e) => !Number.isFinite(e) || e <= 0)) return null;
 	let c = e.slice(n.length);
 	return {
 		indent: r,
 		values: s,
 		separator: a ?? "",
 		rest: c,
-		metric: Jr.test(c)
+		metric: Yr.test(c)
 	};
 }
-var Zr = [
+var Qr = [
 	[0, ""],
 	[.25, "¼"],
 	[1 / 3, "⅓"],
@@ -4004,12 +4009,12 @@ var Zr = [
 	[.75, "¾"],
 	[1, ""]
 ];
-function Qr(e) {
+function $r(e) {
 	if (e >= 10) return String(Math.round(e));
-	let t = Math.floor(e), [n, r] = Zr.reduce((n, r) => Math.abs(e - t - r[0]) < Math.abs(e - t - n[0]) ? r : n);
+	let t = Math.floor(e), [n, r] = Qr.reduce((n, r) => Math.abs(e - t - r[0]) < Math.abs(e - t - n[0]) ? r : n);
 	return n === 1 && (t += 1), t === 0 && !r ? "¼" : `${t || ""}${r}`;
 }
-function $r(e, t) {
+function ei(e, t) {
 	let n, r = 0;
 	if (e >= 100) n = Math.round(e / 5) * 5;
 	else if (e >= 10) n = Math.round(e * 2) / 2, r = 1;
@@ -4019,26 +4024,26 @@ function $r(e, t) {
 	}
 	return new Intl.NumberFormat(t, { maximumFractionDigits: r }).format(n);
 }
-function ei(e, t, n) {
-	let r = Xr(e);
+function ti(e, t, n) {
+	let r = Zr(e);
 	return r ? {
 		indent: r.indent,
-		quantity: r.values.map((e) => r.metric ? $r(e * t, n) : Qr(e * t)).join(r.separator),
+		quantity: r.values.map((e) => r.metric ? ei(e * t, n) : $r(e * t)).join(r.separator),
 		rest: r.rest
 	} : null;
 }
-function ti(e, t, n) {
+function ni(e, t, n) {
 	if (t === 1) return e;
-	let r = ei(e, t, n);
+	let r = ti(e, t, n);
 	return r ? `${r.indent}${r.quantity}${r.rest}` : e;
 }
 // src/print.ts
 var $ = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`);
-function ni(e, t, n) {
+function ri(e, t, n) {
 	return Er(e).map((e) => `${e.section ? `<h3>${$(e.section)}</h3>` : ""}<${t}>${e.items.map((e) => `<li>${$(n(e))}</li>`).join("")}</${t}>`).join("");
 }
-function ri(e, t, n, r = e.servings) {
-	let i = e.servings && r ? r / e.servings : 1, a = (e) => ti(e.text, i, n), o = [
+function ii(e, t, n, r = e.servings) {
+	let i = e.servings && r ? r / e.servings : 1, a = (e) => ni(e.text, i, n), o = [
 		["prep_time", Cr(e.prep_time, t)],
 		["cook_time", Cr(e.cook_time, t)],
 		["total_time", Cr(wr(e), t)],
@@ -4071,37 +4076,37 @@ ${e.image_url ? `<img class="photo" src="${$(e.image_url)}" alt="">` : ""}
 ${e.categories.length ? `<div class="categories">${$(e.categories.join(" · "))}</div>` : ""}
 ${o ? `<div class="meta">${o}</div>` : ""}
 ${c(e.description)}
-${s(t("ingredients"), e.ingredients.length ? ni(e.ingredients, "ul", a) : "")}
-${s(t("steps"), e.steps.length ? ni(e.steps, "ol", (e) => e.text) : "")}
+${s(t("ingredients"), e.ingredients.length ? ri(e.ingredients, "ul", a) : "")}
+${s(t("steps"), e.steps.length ? ri(e.steps, "ol", (e) => e.text) : "")}
 ${s(t("notes"), c(e.notes))}
 ${e.source_url ? `<p class="source">${$(e.source_url)}</p>` : ""}
 </body>
 </html>`;
 }
-function ii(e, t, n, r = e.servings) {
+function ai(e, t, n, r = e.servings) {
 	let i = document.createElement("iframe");
-	i.style.cssText = "position:fixed;width:0;height:0;border:0;visibility:hidden", i.srcdoc = ri(e, t, n, r), i.addEventListener("load", () => {
+	i.style.cssText = "position:fixed;width:0;height:0;border:0;visibility:hidden", i.srcdoc = ii(e, t, n, r), i.addEventListener("load", () => {
 		let e = i.contentWindow;
 		e && (e.addEventListener("afterprint", () => i.remove()), setTimeout(() => i.remove(), 6e4), e.focus(), e.print());
 	}), document.body.append(i);
 }
 // src/views/recipe-view.ts
-var ai = "cookbook:large-text", oi = 1e3, si = (e) => `cookbook:checks:${e}`;
-function ci(e) {
+var oi = "cookbook:large-text", si = 1e3, ci = (e) => `cookbook:checks:${e}`;
+function li(e) {
 	try {
 		return localStorage.getItem(e);
 	} catch {
 		return null;
 	}
 }
-function li(e, t) {
+function ui(e, t) {
 	try {
 		t === null ? localStorage.removeItem(e) : localStorage.setItem(e, t);
 	} catch {}
 }
-var ui = class extends w {
+var di = class extends w {
 	constructor(...e) {
-		super(...e), this.recipeId = "", this.recipe = null, this.servings = null, this.error = null, this.notFound = !1, this.checked = /* @__PURE__ */ new Set(), this.largeText = ci(ai) === "1", this.awake = !1, this.confirmDelete = !1, this.keepAwake = new Hr(), this.connection = new gr(this, {
+		super(...e), this.recipeId = "", this.recipe = null, this.servings = null, this.error = null, this.notFound = !1, this.checked = /* @__PURE__ */ new Set(), this.largeText = li(oi) === "1", this.awake = !1, this.confirmDelete = !1, this.keepAwake = new Ur(), this.connection = new gr(this, {
 			reload: () => void this.load({ silent: !0 }),
 			maxAge: mr
 		}), this.onVisibilityChange = () => {
@@ -4137,13 +4142,13 @@ var ui = class extends w {
 	}
 	async load({ silent: e = !1 } = {}) {
 		let t = this.recipeId;
-		e || (this.recipe = null, this.error = null, this.notFound = !1, this.checked = new Set(JSON.parse(ci(si(t)) ?? "[]")));
+		e || (this.recipe = null, this.error = null, this.notFound = !1, this.checked = new Set(JSON.parse(li(ci(t)) ?? "[]")));
 		try {
 			let e = await new $e(this.hass).get(t);
 			if (t !== this.recipeId) return;
 			this.recipe = e, this.error = null, this.connection.loaded();
 			let n = Number(new URLSearchParams(location.search).get("parts"));
-			this.servings = e.servings && Number.isInteger(n) && n >= 1 && n <= oi ? n : e.servings;
+			this.servings = e.servings && Number.isInteger(n) && n >= 1 && n <= si ? n : e.servings;
 		} catch (n) {
 			if (t !== this.recipeId) return;
 			br(n) ? this.connection.connectionLost() : Qe(n) && n.code === "not_found" ? this.notFound = !0 : e && this.recipe ? console.error("[cookbook] reload failed", n) : this.error = Sr(n, Ue(this.hass));
@@ -4156,7 +4161,7 @@ var ui = class extends w {
 	setServings(e) {
 		let t = this.recipe?.servings;
 		if (!t) return;
-		this.servings = Math.min(oi, Math.max(1, e));
+		this.servings = Math.min(si, Math.max(1, e));
 		let n = new URLSearchParams(location.search);
 		this.servings === t ? n.delete("parts") : n.set("parts", String(this.servings));
 		let r = n.size ? `?${n}` : "";
@@ -4164,13 +4169,13 @@ var ui = class extends w {
 	}
 	toggleCheck(e) {
 		let t = new Set(this.checked);
-		t.has(e) ? t.delete(e) : t.add(e), this.checked = t, li(si(this.recipeId), t.size ? JSON.stringify([...t]) : null);
+		t.has(e) ? t.delete(e) : t.add(e), this.checked = t, ui(ci(this.recipeId), t.size ? JSON.stringify([...t]) : null);
 	}
 	resetChecks() {
-		this.checked = /* @__PURE__ */ new Set(), li(si(this.recipeId), null);
+		this.checked = /* @__PURE__ */ new Set(), ui(ci(this.recipeId), null);
 	}
 	toggleLargeText() {
-		this.largeText = !this.largeText, li(ai, this.largeText ? "1" : null);
+		this.largeText = !this.largeText, ui(oi, this.largeText ? "1" : null);
 	}
 	async toggleAwake() {
 		this.awake = !this.awake, this.awake ? this.awake = await this.keepAwake.enable() : await this.keepAwake.disable();
@@ -4178,7 +4183,7 @@ var ui = class extends w {
 	async deleteRecipe() {
 		this.confirmDelete = !1;
 		try {
-			await new $e(this.hass).delete(this.recipeId), li(si(this.recipeId), null), T(Ze(), { replace: !0 });
+			await new $e(this.hass).delete(this.recipeId), ui(ci(this.recipeId), null), T(Ze(), { replace: !0 });
 		} catch (e) {
 			this.error = Sr(e, Ue(this.hass));
 		}
@@ -4223,7 +4228,7 @@ var ui = class extends w {
         <button class="btn primary edit" @click=${() => T(qe(e.id))}>
           <ha-icon icon="mdi:pencil"></ha-icon>${t("edit")}
         </button>
-        <button class="btn compact print" title=${t("print")} @click=${() => ii(e, t, n, this.servings)}>
+        <button class="btn compact print" title=${t("print")} @click=${() => ai(e, t, n, this.servings)}>
           <ha-icon icon="mdi:printer"></ha-icon><span class="label">${t("print")}</span>
         </button>
         ${this.hass.user?.is_admin ? S`<button class="btn compact danger delete" title=${t("delete")} @click=${() => this.confirmDelete = !0}>
@@ -4324,7 +4329,7 @@ var ui = class extends w {
     </div>`;
 	}
 	renderIngredientText(e, t) {
-		let n = this.factor === 1 ? null : ei(e, this.factor, t);
+		let n = this.factor === 1 ? null : ti(e, this.factor, t);
 		return n ? S`${n.indent}<strong class="scaled">${n.quantity}</strong>${n.rest}` : e;
 	}
 	renderItems(e, t, n) {
@@ -4550,9 +4555,9 @@ var ui = class extends w {
     `];
 	}
 };
-customElements.get("cookbook-recipe-view") || customElements.define("cookbook-recipe-view", ui);
+customElements.get("cookbook-recipe-view") || customElements.define("cookbook-recipe-view", di);
 // src/cookbook-panel.ts
-var di = class extends w {
+var fi = class extends w {
 	constructor(...e) {
 		super(...e), this.narrow = !1;
 	}
@@ -4630,4 +4635,4 @@ var di = class extends w {
     `];
 	}
 };
-customElements.get("cookbook-panel") || customElements.define("cookbook-panel", di);
+customElements.get("cookbook-panel") || customElements.define("cookbook-panel", fi);

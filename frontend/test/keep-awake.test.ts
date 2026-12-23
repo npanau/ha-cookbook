@@ -31,6 +31,7 @@ describe("KeepAwake", () => {
   });
   afterEach(() => {
     delete (navigator as { wakeLock?: unknown }).wakeLock;
+    delete (navigator as { audioSession?: unknown }).audioSession;
     delete (document as { visibilityState?: unknown }).visibilityState;
     vi.unstubAllGlobals();
     document.body.innerHTML = "";
@@ -49,13 +50,15 @@ describe("KeepAwake", () => {
     expect(lock.release).toHaveBeenCalled();
   });
 
-  it("plays an invisible muted video without the Wake Lock API (http://)", async () => {
+  it("plays an invisible video without the Wake Lock API (http://)", async () => {
     const keepAwake = new KeepAwake();
 
     expect(await keepAwake.enable()).toBe(true);
     const element = video()!;
     expect(play).toHaveBeenCalled();
-    expect(element.muted).toBe(true);
+    // WebKit and Chromium let the screen sleep during a muted video.
+    expect(element.muted).toBe(false);
+    expect(element.hasAttribute("muted")).toBe(false);
     expect(element.hasAttribute("playsinline")).toBe(true);
     expect(element.hasAttribute("loop")).toBe(false); // WebKit lets the screen sleep on looping videos
     expect([...element.querySelectorAll("source")].map((source) => source.src.slice(0, 22))).toEqual([
@@ -68,6 +71,18 @@ describe("KeepAwake", () => {
     await keepAwake.disable();
     expect(pause).toHaveBeenCalled();
     expect(video()).toBeNull();
+  });
+
+  it("does not stop the music of other apps on iOS (ambient audio session)", async () => {
+    const session = { type: "auto" };
+    Object.defineProperty(navigator, "audioSession", { value: session, configurable: true });
+    const keepAwake = new KeepAwake();
+
+    await keepAwake.enable();
+    expect(session.type).toBe("ambient");
+
+    await keepAwake.disable();
+    expect(session.type).toBe("auto");
   });
 
   it("jumps back before the end of the video instead of looping", async () => {

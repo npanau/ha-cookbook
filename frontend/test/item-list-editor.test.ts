@@ -1,6 +1,5 @@
-import { afterEach, describe, expect, it } from "vitest";
-import type { CookbookItemListEditor, ItemListLabels } from "../src/components/item-list-editor";
-import "../src/components/item-list-editor";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { CookbookItemListEditor, type ItemListLabels } from "../src/components/item-list-editor";
 import type { RecipeItem } from "../src/types";
 import { $, $$, mount, settle } from "./helpers";
 
@@ -172,5 +171,44 @@ describe("item list editor", () => {
     el.items = [{ text: "z", section: null }];
     await settle(el);
     expect(texts(el)).toEqual(["z"]);
+  });
+
+  it("leaves step textareas to the browser when it sizes them to their text", async () => {
+    // happy-dom answers yes to any CSS.supports(): this test runs the native path.
+    expect(CookbookItemListEditor.nativeFieldSizing).toBe(true);
+    const { el } = await editor([{ text: "a\nlong\nstep", section: null }], { multiline: true });
+    expect($<HTMLTextAreaElement>(el, "textarea")!.style.height).toBe("");
+  });
+
+  it("sizes step textareas to their text when loaded, not only when typing (fallback)", async () => {
+    CookbookItemListEditor.nativeFieldSizing = false;
+    // happy-dom has no layout: a textarea "needs" 20 px per line of text, plus 2 px of borders.
+    const lines = (field: HTMLTextAreaElement) => Math.max(2, field.value.split("\n").length);
+    vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockImplementation(function (this: HTMLTextAreaElement) {
+      return lines(this) * 20;
+    });
+    vi.spyOn(HTMLTextAreaElement.prototype, "clientHeight", "get").mockReturnValue(100);
+    vi.spyOn(HTMLTextAreaElement.prototype, "offsetHeight", "get").mockReturnValue(102);
+    try {
+      const { el } = await editor(
+        [
+          { text: "short", section: null },
+          { text: "a\nlong\nstep\nhere", section: null },
+        ],
+        { multiline: true },
+      );
+      const [short, long] = $$<HTMLTextAreaElement>(el, "textarea");
+      expect(short.getAttribute("rows")).toBe("2");
+      expect(short.style.height).toBe("42px");
+      expect(long.style.height).toBe("82px");
+
+      long.value = "a\nb\nc\nd\ne";
+      long.dispatchEvent(new Event("input"));
+      await settle(el);
+      expect(long.style.height).toBe("102px");
+    } finally {
+      CookbookItemListEditor.nativeFieldSizing = true;
+      vi.restoreAllMocks();
+    }
   });
 });

@@ -28,6 +28,14 @@ test("CB08 : importer une recette depuis une URL", async ({ cookbook, uid }) => 
   await expect(editor.locator('input[name="servings"]')).toHaveValue("6");
   await expect(editor.locator('input[name="prep_time"]')).toHaveValue("25");
   await expect(editor.locator("cookbook-item-list-editor.ingredients li.item input")).toHaveCount(4);
+  // Imported steps are sized to their text: the long one shows all its lines, taller than a short one.
+  const steps = editor.locator("cookbook-item-list-editor.steps li.item textarea");
+  await expect(steps).toHaveCount(4);
+  const size = (i: number) =>
+    steps.nth(i).evaluate((field: HTMLTextAreaElement) => ({ visible: field.clientHeight, needed: field.scrollHeight }));
+  await expect.poll(async () => (await size(2)).visible).toBeGreaterThan((await size(0)).visible);
+  const long = await size(2);
+  expect(long.needed).toBeLessThanOrEqual(long.visible);
 
   await editor.locator('input[name="name"]').fill(`Tarte aux poires ${uid}`);
   await editor.getByRole("button", { name: "Enregistrer" }).click();

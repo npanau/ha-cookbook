@@ -38,10 +38,15 @@ export class CookbookItemListEditor extends LitElement {
   labels!: ItemListLabels;
   rows: Row[] = [newRow("item")];
 
+  /** The browser sizes textareas to their text itself (CSS field-sizing); the script is the fallback. */
+  static nativeFieldSizing = typeof CSS !== "undefined" && CSS.supports("field-sizing", "content");
+
   private lastEmitted?: RecipeItem[];
   private sortable?: Sortable;
   private dragAnchor: Node | null = null;
   private focusAfterRender?: { id: number; atEnd: boolean };
+  private resizeObserver?: ResizeObserver;
+  private lastWidth = 0;
 
   protected willUpdate(changed: Map<string, unknown>) {
     // Rebuild rows only when the parent gives new items, not when it echoes ours back.
@@ -69,15 +74,32 @@ export class CookbookItemListEditor extends LitElement {
         this.setRows(moveRow(this.rows, oldIndex, newIndex));
       },
     });
+    if (CookbookItemListEditor.nativeFieldSizing) return;
+    // Text wraps differently when the width or the font changes (rotation, window resized,
+    // panel shown, web font loaded after the first measure).
+    document.fonts?.addEventListener("loadingdone", this.onFontsLoaded);
+    this.resizeObserver = new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width;
+      if (width === this.lastWidth) return;
+      this.lastWidth = width;
+      this.fitTextareas();
+    });
+    this.resizeObserver.observe(this);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.sortable?.destroy();
     this.sortable = undefined;
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = undefined;
+    document.fonts?.removeEventListener("loadingdone", this.onFontsLoaded);
   }
 
-  protected updated() {
+  private onFontsLoaded = () => this.fitTextareas();
+
+  protected updated(changed: Map<string, unknown>) {
+    if (changed.has("rows")) this.fitTextareas();
     if (!this.focusAfterRender) return;
     const { id, atEnd } = this.focusAfterRender;
     this.focusAfterRender = undefined;
@@ -112,7 +134,6 @@ export class CookbookItemListEditor extends LitElement {
     const rows = [...this.rows];
     rows[index] = { ...rows[index], text: field.value };
     this.setRows(rows);
-    if (field instanceof HTMLTextAreaElement) this.autoGrow(field);
   }
 
   private onKeydown(index: number, event: KeyboardEvent) {
@@ -153,9 +174,24 @@ export class CookbookItemListEditor extends LitElement {
     this.setRows(moveRow(this.rows, index, target));
   }
 
-  private autoGrow(field: HTMLTextAreaElement) {
-    field.style.height = "auto";
-    field.style.height = `${field.scrollHeight}px`;
+  /**
+   * Sizes every textarea to its text (never below its `rows`), loaded or typed. Writes and reads
+   * are batched (a single layout), and the list keeps its height meanwhile so the page does not
+   * scroll back when the textareas briefly shrink.
+   */
+  private fitTextareas() {
+    if (CookbookItemListEditor.nativeFieldSizing) return;
+    const fields = [...this.renderRoot.querySelectorAll("textarea")];
+    if (!fields.length) return;
+    const list = this.renderRoot.querySelector("ol")!;
+    list.style.minHeight = `${list.offsetHeight}px`;
+    for (const field of fields) field.style.height = "auto";
+    // scrollHeight leaves out the borders, which the border-box height includes.
+    const heights = fields.map((field) => field.scrollHeight + field.offsetHeight - field.clientHeight);
+    fields.forEach((field, i) => {
+      field.style.height = `${heights[i]}px`;
+    });
+    list.style.minHeight = "";
   }
 
   protected render() {
@@ -178,7 +214,7 @@ export class CookbookItemListEditor extends LitElement {
               ${this.numbered && !isSection ? html`<span class="number">${number}</span>` : nothing}
               ${this.multiline && !isSection
                 ? html`<textarea
-                    rows="1"
+                    rows="2"
                     data-row=${row.id}
                     .value=${row.text}
                     placeholder=${common.placeholder}
@@ -287,6 +323,13 @@ export class CookbookItemListEditor extends LitElement {
       textarea {
         resize: none;
         overflow: hidden;
+      }
+      @supports (field-sizing: content) {
+        textarea {
+          field-sizing: content;
+          /* Two lines, like rows="2" in the fallback (padding and borders included). */
+          min-height: calc(2lh + 18px);
+        }
       }
       input:focus,
       textarea:focus {

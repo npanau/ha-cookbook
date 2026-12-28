@@ -2354,9 +2354,9 @@ function dp(e) {
 	return e.split(/\r?\n/).map((e) => e.replace(up, "").trim()).filter(Boolean);
 }
 // src/components/item-list-editor.ts
-var em = class extends E {
+var em = class e extends E {
 	constructor(...e) {
-		super(...e), this.items = [], this.multiline = !1, this.numbered = !1, this.rows = [op("item")], this.dragAnchor = null;
+		super(...e), this.items = [], this.multiline = !1, this.numbered = !1, this.rows = [op("item")], this.dragAnchor = null, this.lastWidth = 0, this.onFontsLoaded = () => this.fitTextareas();
 	}
 	static {
 		this.properties = {
@@ -2367,6 +2367,9 @@ var em = class extends E {
 			rows: { state: !0 }
 		};
 	}
+	static {
+		this.nativeFieldSizing = typeof CSS < "u" && CSS.supports("field-sizing", "content");
+	}
 	willUpdate(e) {
 		if (e.has("items") && this.items !== this.lastEmitted) {
 			let e = sp(this.items);
@@ -2374,8 +2377,8 @@ var em = class extends E {
 		}
 	}
 	firstUpdated() {
-		let e = this.renderRoot.querySelector("ol");
-		this.sortable = Q.create(e, {
+		let t = this.renderRoot.querySelector("ol");
+		this.sortable = Q.create(t, {
 			handle: ".handle",
 			animation: 150,
 			onStart: ({ item: e }) => {
@@ -2385,20 +2388,23 @@ var em = class extends E {
 				let i = this.dragAnchor;
 				this.dragAnchor = null, e != null && t != null && e !== t && (r.insertBefore(n, i), this.setRows(lp(this.rows, e, t)));
 			}
-		});
+		}), e.nativeFieldSizing || (document.fonts?.addEventListener("loadingdone", this.onFontsLoaded), this.resizeObserver = new ResizeObserver(([e]) => {
+			let t = e.contentRect.width;
+			t !== this.lastWidth && (this.lastWidth = t, this.fitTextareas());
+		}), this.resizeObserver.observe(this));
 	}
 	disconnectedCallback() {
-		super.disconnectedCallback(), this.sortable?.destroy(), this.sortable = void 0;
+		super.disconnectedCallback(), this.sortable?.destroy(), this.sortable = void 0, this.resizeObserver?.disconnect(), this.resizeObserver = void 0, document.fonts?.removeEventListener("loadingdone", this.onFontsLoaded);
 	}
-	updated() {
-		if (!this.focusAfterRender) return;
-		let { id: e, atEnd: t } = this.focusAfterRender;
+	updated(e) {
+		if (e.has("rows") && this.fitTextareas(), !this.focusAfterRender) return;
+		let { id: t, atEnd: n } = this.focusAfterRender;
 		this.focusAfterRender = void 0;
-		let n = this.renderRoot.querySelector(`[data-row="${e}"]`);
-		if (!n) return;
-		n.focus();
-		let r = t ? n.value.length : 0;
-		n.setSelectionRange(r, r);
+		let r = this.renderRoot.querySelector(`[data-row="${t}"]`);
+		if (!r) return;
+		r.focus();
+		let i = n ? r.value.length : 0;
+		r.setSelectionRange(i, i);
 	}
 	setRows(e) {
 		this.rows = e;
@@ -2420,7 +2426,7 @@ var em = class extends E {
 		r[e] = {
 			...r[e],
 			text: n.value
-		}, this.setRows(r), n instanceof HTMLTextAreaElement && this.autoGrow(n);
+		}, this.setRows(r);
 	}
 	onKeydown(e, t) {
 		let n = this.rows[e];
@@ -2452,8 +2458,17 @@ var em = class extends E {
 		let n = e + t;
 		n < 0 || n >= this.rows.length || this.setRows(lp(this.rows, e, n));
 	}
-	autoGrow(e) {
-		e.style.height = "auto", e.style.height = `${e.scrollHeight}px`;
+	fitTextareas() {
+		if (e.nativeFieldSizing) return;
+		let t = [...this.renderRoot.querySelectorAll("textarea")];
+		if (!t.length) return;
+		let n = this.renderRoot.querySelector("ol");
+		n.style.minHeight = `${n.offsetHeight}px`;
+		for (let e of t) e.style.height = "auto";
+		let r = t.map((e) => e.scrollHeight + e.offsetHeight - e.clientHeight);
+		t.forEach((e, t) => {
+			e.style.height = `${r[t]}px`;
+		}), n.style.minHeight = "";
 	}
 	render() {
 		let e = 0;
@@ -2469,7 +2484,7 @@ var em = class extends E {
               </span>
               ${this.numbered && !r ? w`<span class="number">${e}</span>` : T}
               ${this.multiline && !r ? w`<textarea
-                    rows="1"
+                    rows="2"
                     data-row=${t.id}
                     .value=${t.text}
                     placeholder=${i.placeholder}
@@ -2574,6 +2589,13 @@ var em = class extends E {
       textarea {
         resize: none;
         overflow: hidden;
+      }
+      @supports (field-sizing: content) {
+        textarea {
+          field-sizing: content;
+          /* Two lines, like rows="2" in the fallback (padding and borders included). */
+          min-height: calc(2lh + 18px);
+        }
       }
       input:focus,
       textarea:focus {

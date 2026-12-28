@@ -3,12 +3,16 @@
 Changes waiting for the next release are listed under **Unreleased**; they become the GitHub release notes
 when a version is published. Earlier versions: see the [GitHub releases](https://github.com/npanau/ha-cookbook/releases).
 
-## Unreleased
+## 0.1.7
 
 ### Changed
 
 - In the recipe editor, step boxes grow with their text, including steps filled in by an import or when editing
   a recipe, and start two lines high.
+
+### Maintenance
+
+- Frontend dev dependency: Vite 8.4.6 (#15)
 
 ## 0.1.6
 
